@@ -1,0 +1,115 @@
+\section{The first active phase and the tilted contour}\label{sec:near}
+Suppose \(a\ge12\) and \(0<b\le1.5\). From \eqref{eq:saddle}, \(p/T\le P=1/(a+1)\) and \(m/T\le D_z\). Differentiating \(F\) and using \(S-\cos b=b^{-1}\int_0^b u\sin u\,du\) gives
+\begin{align*}
+ 0<\frac{\re Q}{Tb}&=(S-\cos b)/b-2mb/(TD_z^2)\le b/3,\\
+ S-P\le-\frac{\im Q}{Tb}&=S-p/T+2ma/(TD_z^2)\le1+2/a .
+\end{align*}
+In particular \(\arg Q\to-\pi/2\) at the fold and \(\im F(z_s)\to0\), so the limiting value of \(\Theta\) is \(\pi/4\).
+
+\paragraph{Activation.}
+Put \(U=Tb^3\). The complex function \(g(y)=F'(a+\ii y)\) vanishes at \(y=\pm b\). Its second divided difference is the integral of \(g''\) over a simplex of area \(1/2\), by two applications of the fundamental theorem of calculus. Hence \(|g(y)|\le(b^2-y^2)\sup|F'''|/2\) for \(|y|\le b\). Here \(F'''=p-v\ee^z-2m/z^3\). Integrating vertically from \(0\) to \(b\) gives \(\im F(z_s)\ge-[1+P+2(1+b^2/a^2)/a]U/3\). The curvature inequalities and \(\Theta\le-\pi\) then imply
+\begin{equation}
+ U\ge\frac{3\{\pi+\tfrac12\arctan(3(S-P)/b)\}}{1+P+2(1+b^2/a^2)/a}.\label{eq:activation}
+\end{equation}
+This lower bound on the Gaussian scale is needed only at the phase levels used for sign tests.
+
+\paragraph{Contour and common estimates.}
+Set \(h=\min(b,.36)\), \(x_\pm=a\pm h\), \(Y=\sqrt{x_-+5/4}\) and \(\ell=-1+\ii\). Ascend from \(x_+\) to height \(b-h\), follow \(z_s+\ell\delta\) for \(-h\le\delta\le h\), then ascend at \(x_-\) to \(Y\) and close the upper path by a circular arc to the negative axis. The quadratic term on the tilted line is \(G=-\ii Q\delta^2\). The full Gaussian has the phase stated in Section~\ref{sec:branch}: with the square root of positive real part,
+\[
+ (\ell/\ii)\sqrt{|Q|}/\sqrt{-\ell^2 Q}=\ee^{-\ii\arg Q/2}.
+\]
+For a vertical line \(G=-Q\delta^2/2\) and the same conclusion holds for \(\re Q>0\).
+We repeatedly use
+\begin{equation}
+ |\ee^X-1-X|\le\tfrac12 |X|^2\ee^{\max(0,\re X)},\quad
+ \int_0^\infty u^{2j}\ee^{-tu^2}\,du
+ =\frac{(2j-1)!!\sqrt\pi}{2^{j+1}t^{j+1/2}}\quad(t>0).\label{eq:mom}
+\end{equation}
+The first formula follows by integral remainder. The cubic term of the exponent times the even Gaussian integrates to zero on every symmetric core.
+
+\cert{N}{On the activated part of this chart, \(|J-\ee^{\ii\Theta}|<.927417\).}
+We give the bounds implemented in \code{near.py}. Take a closed box \(l\le b\le B\), \((l,B)=(j,j+1)/100,\ 0\le j<150\), deleting \(b=0\). Start with \(A_0=12\) as a lower bound for \(a\). From \(TS(a+c)=pH,\ c\le1\) and \(H-(1.5a-.5)(a+1)=a+1.5-b^2/2>0\), one has \(TS\ge1.5a-.5\). Also \(c\ge0\) and \(H\ee^{-a}/a<.002\) by monotonicity of \((1.5a+2+1/a)\ee^{-a}\). Solving for \(T\) gives
+\[
+ T/a\le t_+=(1.5+2/A_0+1/A_0^2)/(S(B)-.002)<3 .
+\]
+Evaluate the right side of \eqref{eq:activation} at \(a=A_0,b=B,S=S(B)\) to get \(u_0\); each replacement gives a lower bound. Update \(A_0\) to \(\max(A_0,u_0/(t_+B^3))\) three times, recomputing \(t_+,u_0\). In the final box set
+\[
+ U_0=\max(u_0,T_0 l^3),\quad T_0=(1.5A_0-.5)/S(l),\quad
+ P_0=1/(1+A_0),\quad g=S(B)-P_0 .
+\]
+Here \(u_0\) uses the final \(A_0\). Put \(\bar h=\min(.36,B)\), and \(z_j=(1+B^2/A_0^2)/[A_0^{j-2}(1-.36/A_0)^j]\).
+
+Write \(D=F-F(z_s)-G,\ C_3=\ell^3F'''(z_s)/6\). Taylor's formula with \(F''''=-v\ee^z+6m/z^4\) gives \(|D|\le A_3 T|\delta|^3,\ |D-C_3\delta^3|\le A_4 T\delta^4,\ |C_3|\le C_*T\), where
+\begin{align*}
+ A_3&=(\ee^{\bar h}+P_0+2z_3)\sqrt2/3,& A_4&=(\ee^{\bar h}+6z_4)/6,\\
+ C_*&=[1+P_0+2(1+B^2/A_0^2)/A_0]\sqrt2/3 .
+\end{align*}
+For the real remainder use \(\re D\le s_\pm T|\delta|^3\) on the respective half-cores, with
+\begin{align*}
+ s_-&=(2\ee^{\bar h}+4\sqrt2z_3)/6,\\
+ s_+&=[2\max(0,\sin(B+\bar h)-\cos(B+\bar h))+2P_0+4\sqrt2z_3]/6 .
+\end{align*}
+Indeed \(\ell^3=2+2\ii\); on the minus side \(\delta^3\le0\), \(0\le y\le1.5\) and \(\cos y-\sin y\le1\). On the plus side \(x\le a\) and \(\sin y-\cos y\) increases up to \(y=1.86\). The remaining terms follow by the bounds on \(p/T\) and \(m/(T|z|^3)\).
+
+Put \(M=\sqrt{\sqrt{(1+2/A_0)^2+(B/3)^2}/\pi}\), \(M_v=M/\sqrt2\); after division by \(\sqrt{Tb}\) these bound the tilted and vertical normalization factors. In \(u=\sqrt{Tb}|\delta|\), after odd cancellation, \eqref{eq:mom} bounds the error density on either side by
+\[
+ \frac{M}{U}\big[A_4 B u^4+\tfrac12\min(A_3,C_*+A_4|\delta|)^2u^6\big]\,
+ \exp\{-[g-s_\pm\min(h/b,u/\sqrt U)]u^2\}.
+\]
+In this expression \(U\ge U_0\), \(|\delta|\le\min(\bar h,Bu/\sqrt{U_0})\), and \(r_-\le h/b\le r_+\), where \(r_-=\min(1,.36/B)\) and \(r_+=\min(1,.36/l)\), interpreted as 1 for \(l=0\). Verify \(\gamma_\pm=g-s_\pm r_+>0\). Integrate the upper bound over the first 120 intervals \([i/12,(i+1)/12]\) of the positive axis, using upper endpoints in the polynomial and in the loss of curvature, lower endpoints in the last \(u^2\). Beyond 10 take out \(\ee^{-50\gamma_\pm}\) and integrate the polynomial times \(\ee^{-\gamma_\pm u^2/2}\) using \eqref{eq:mom}. These positive sums dominate even a core shorter than the integration range.
+
+\paragraph{Tails and closing arc.}
+Write \(V=Tb h^2\ge V_0=U_0r_-^2\). The two omitted Gaussian tails cost at most \(M\ee^{-gV}/(g\sqrt V)\), using \(\int_x^\infty\ee^{-t u^2}du\le\ee^{-tx^2}/(2tx)\). On both verticals \(f''_x<0\) up to height \(\pi\) by the tested inequality \(\ee^{.36}z_4<D_\pi\). At the first corner the denominator \(x^2+y^2\) and the sinc factor in \eqref{eq:f} increase, and \(\ee^h\ge1+h\); hence \(2f'_{x_+}\ge \alpha Th,\ \alpha=g\). At the other corner the denominator decreases since \(a>b+h\), \(S\) decreases, and \(1-\ee^{-h}\ge h(1-h/2)\), so \(2f'_{x_-}\le-\beta Th\), \(\beta=(1-\bar h/2)S(B)-P_0>0\). The values at the corners are already suppressed by \(\ee^{-\gamma_\pm V}\). Concavity in squared height and \(y_0^2-y^2\ge y_0(y_0-y)\), \(y_0=b-h\), bound the first vertical by
+\[
+ M_v\sqrt{2/(\alpha r_-)}\,\ee^{-\gamma_-V_0}.
+\]
+Here the unnormalized length is bounded by \(\min(y_0,2/(\alpha Th y_0))\). It vanishes when \(h=b\). A second bound is \(M_v(1-r_-)\sqrt{U_0}\ee^{-\gamma_-V_0}\) whenever \(2\gamma_-V_0>1\), by the decrease of \(\sqrt U\ee^{-\gamma_- r_-^2U}\).
+For the other vertical up to \(\pi\), use \(y^2-(b+h)^2\ge2(b+h)(y-b-h)\). Its contribution is at most \(M_v\ee^{-\gamma_+V_0}/(\beta\sqrt{V_0})\). Past \(\pi\), the exponential cosine and logarithmic terms are bounded above by their values at \(\pi\), and \(p(1+x_-)(y^2-\pi^2)/2\) gives additional decay. The resulting cost is bounded by \(M_v\sqrt{3B/A_0}\ee^{-\gamma_+V_0}/\pi\), using \(T<3a\) and \(1+x_-\ge a\).
+
+For any closing arc of radius \(\rho=\sqrt{x^2+Y^2}\) and \(X=\re z\le x\), expansion of the cubic gives the identity
+\begin{equation}\label{eq:arc}
+ \re[A(x+\ii Y)-A(z)]
+ =(x-X)\left[\tfrac23(X+x/2+3/4)^2+(x+5/4-Y^2)/2\right].
+\end{equation}
+At \(x=x_-\) the bracket is nonnegative. On the arc \(\re(-v\ee^z)\le v\ee^x\), the value at \(x+\ii\pi\). The logarithm also decreases the real part in passing to the larger radius. Thus the loss relative to \(x+\ii\pi\) is at least \(G_A=(1+x)(x+5/4-\pi^2)/2\). The arc length is at most \(4(a+1)\), and the normalized arc costs at most \(4(a+1)M_v\sqrt{3aB}\ee^{-G_A}\). Use \(x=a-\bar h\) in this bound. Its logarithmic derivative in \(a\) is negative for \(a\ge12\), since \(1/(1+a)+1/(2a)<1\) whereas \(G'_A>6\). Evaluate at \(A_0\). The sum of the core, missing Gaussian, two vertical tails and arc is strictly below the stated bound in all 150 boxes.
+
+\section{Vertical contours on the unbounded chart}\label{sec:vertical}
+\cert{V1--V2}{With \(Y=\sqrt{a+5/4}\), the errors for the first two vertical charts in the table are respectively \(<.757\) and \(<.384\).}
+Take \(a\ge A_0\), \(l\le b\le r\) in a hundredth-wide box. Write \(K_0=p(1+a)\), \(T_0=(1.5A_0-.5)/S(l)\), \(C=S(l)(1+r^2/A_0^2)/A_0^2\). As in Section~\ref{sec:near}, \(TS\ge1.5a-.5\), since \(a+1.5-b^2/2>0\); and \eqref{eq:saddle} gives \(m/T\le D_z S\). Thus \(m/[T(a^2+y^2)^2]\le C<D_\pi\). Choose \(h=.9\) for V1 or \(h=\min(.9,3.13-r)\) for V2. The physical half-width is \(h\sqrt{T_0/T}\); it is symmetric about \(b\) and lies in \((0,\pi)\). In \(u=\sqrt T|y-b|\) use 128 equal subintervals of \([0,H_s]\), \(H_s=h\sqrt{T_0}\). At subinterval \(i\) take \(x=(i+1)h/128\) as an upper bound on the displacement. Taylor's formula for \(f_a\) at \(b^2\), \eqref{eq:f} and \(y^2-b^2=(y-b)(y+b)\) give the bounds \(-g_Lu^2,-g_Ru^2,-g_Gu^2\) for the true exponents on the left, right and the Gaussian, respectively, with
+\[
+ g_L=(2l-x)^2(D_r-C)/4,\quad g_R=l^2(D_{r+x}-C),\quad g_G=l^2(D_r-C).
+\]
+Here \(D_y\) is the decreasing trigonometric function from \eqref{eq:f}. The expression \(Q=p(1+z_s)-T\ee^{\ii b}+m/z_s^2\) bounds the normalization by \(M\sqrt T\). The third and fourth derivative bounds divided by \(3!T\) and \(4!T\), respectively, are \(c_3,c_4\), where
+\begin{align*}
+ M^2&=[1+(\sqrt{1+(r/(A_0+1))^2}+1)S(l)]/(2\pi),\\
+ c_3&=[1+S(l)/(A_0+1)+2S(l)(1+r^2/A_0^2)/A_0]/6,\qquad c_4=(1+6C)/24 .
+\end{align*}
+Using \eqref{eq:mom} after odd cancellation, bound each core cell \([u_-,u_+]\), on each side \(\sigma=L,R\), by
+\[
+ \frac{H_sM}{128T_0}(c_4 u_+^4+c_3^2 u_+^6/2)
+ \exp[-\min(g_\sigma,g_G)u_-^2].
+\]
+Throughout the left tail \(y+b\ge b\); on the right up to \(\pi\), \(y+b\ge2b\). With \(R(g)=\ee^{-gH_s^2}/(2gH_s)\) the true tails up to \(\pi\) and the omitted Gaussian cost at most
+\(M[R(g_G/4)+R(l^2(D_\pi-C))+2R(g_G)]\).
+For \(y\ge\pi\) we gain \(K_0(y^2-\pi^2)/2\) against the value at \(\pi\), so the cost up to \(Y\) is at most \(M\sqrt T\ee^{-gT}/[(A_0+1)\pi]\), \(g=l^2(D_\pi-C)(\pi-r)^2\).
+
+By \eqref{eq:arc} and \(\log(1+u)\ge u/(1+u)\), the loss on the arc relative to \(a+\ii\pi\) is at least
+\[
+ (Y^2-\pi^2)[K_0+m/(a^2+Y^2)]/2
+ \ \ge\ (7/16)(a-35/4)TS.
+\]
+Indeed \(a^2/(a^2+a+5/4)>7/8\), \(\pi^2<10\), and \(K_0+m/D_z=TS\). The arc length is at most \(\pi(a+1)\le\pi TS(l)\). Bound its cost by \(M\pi S(l)T^{3/2}\ee^{-g_A T}\) where \(g_A=(7/16)(A_0-35/4)S(r)\). The checker proves \(gT_0>1/2,\ g_A T_0>3/2\), so both bounds may be evaluated at \(T_0\). Sum in 30 boxes with \(A_0=12,\ l=1.50,\ldots,1.79\) and 100 with \(A_0=10,\ l=1.80,\ldots,2.79\).
+
+\cert{V3}{For \(a\ge10,\ 2.8\le b<\pi\), the normalized vertical-contour error is \(<.4894\).}
+Set \(D_2=TS\ge1.5a-.5\ge14.5\), so \(T>116\) since \(S(2.8)<1/8\). If \(10\le a\le12\) then \(c(2.92)<-12\) and \(a+c>0\) imply \(b<2.92\); take \(Y=3.35\). For \(a>12\) take \(Y=3.6\). In both cases \(b+.4<Y,\ Y^2\le a+5/4\). Use \(h=.4\) and \(\gamma=.35\). For \(E(y)=\re[F(a+\ii y)-F(z_s)]\),
+\[
+ -E''(y)=K_0-T\cos y+m(a^2-y^2)/(a^2+y^2)^2 .
+\]
+On the core \(y<a,\ \cos y<-.7\), so \(E,\re G\le-\gamma T(y-b)^2\). By \eqref{eq:f}, \(E\) increases to \(b\) then decreases to \(\pi\). Beyond \(\pi\) up to \(Y\), \(E'=-K_0 y+T\sin y-my/(a^2+y^2)<0\). The length normalization is \(<\sqrt T\); one can take \(c_3<1/4,\ c_4<1/20\) by \(m/T\le a^2+10\) and \(p/T\le1/(1+a)\). Since \(\cos b<-.9\), \eqref{eq:saddle} gives \(ma/D_z>.9T\), \(D_2\ge a+1\), \(D_2>.9T/a\). Thus \(\sqrt T<1.1D_2\). For the arc, \eqref{eq:arc} gives loss \(>.53D_2\) because \((Y^2-\pi^2)a^2/[2(a^2+Y^2)]>.53\). Its length is \(\le\pi(a+1)\). The core by \eqref{eq:mom}, true tails, Gaussian tails and arc consequently sum to at most
+\[
+ \frac{\sqrt\pi}{T}\left(\frac{3}{80\gamma^{5/2}}+\frac{15}{256\gamma^{7/2}}\right)
+ +3.6\sqrt T\ee^{-\gamma Th^2}
+ +\frac{\ee^{-\gamma Th^2}}{\gamma h\sqrt T}
+ +4D_2^2\ee^{-.53D_2}.
+\]
+All terms decrease on the stated range since \(\gamma\,116h^2>1/2\) and \(.53(14.5)>2\). The rational trigonometric bounds and the directed evaluation at \(T=116,D_2=14.5\) are in \code{far_geometry.py} and \code{far_scalars.py}. This leaves the endpoint \(b\uparrow\pi\) uniform.

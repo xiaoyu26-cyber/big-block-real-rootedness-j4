@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\hypersetup{pdftitle={Set Partitions with Big Blocks: A Computer-Assisted Proof of Real-Rootedness for j = 4},pdfauthor={Hualei Li},pdfsubject={Combinatorics and rigorous numerical analysis}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\cert}[2]{\par\medskip\noindent\textbf{Computational lemma #1.} \textit{#2}\par\smallskip}
+\newcommand{\N}{\mathbb N}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\textbf{Set Partitions with Big Blocks:}\\
+A Computer-Assisted Proof of Real-Rootedness for \(j=4\)}
+\author{Hualei Li\\[3pt]\small Research assistance: Rongji Sui\\\small AI assistance: ChatGPT}
+\date{November 2026 \quad$\cdot$\quad Review manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Give each block of size at least four in an unordered set partition weight \(t\), and each smaller block weight one. We prove that the resulting polynomial on \(n\) labels has exactly \(\lfloor n/4\rfloor\) distinct negative zeros for every \(n\ge0\). Exact integer evaluations isolate the zeros through row 1250. From row 1251 onward, a continuous branch of complex saddles produces all the required sign changes in a single coefficient integral. The estimates cover the first active phase level at a fold and a competing peak on the smallest circles. All numerical bounds used for signs are strict interval inequalities over parameter boxes. The accompanying programs reconstruct the finite rows and verify the uniform bounds. This gives an effective proof of the rowwise assertion for threshold four, alongside a publicly reported all-row interlacing result.
+\end{abstract}
+
+\section{The question and the argument}
+Write \(\Pi_n\) for the unordered partitions of \([n]\), including the empty partition at \(n=0\). For \(j\ge1\), let
+\[
+ P_{n,j}(t)=\sum_{\pi\in\Pi_n}t^{\#\{D\in\pi:\,|D|\ge j\}},\qquad P_n=P_{n,4}.
+\]
+For instance \(P_4=14+t\), since only the one-block partition of four labels has a marked block. At degree two the first row is \(P_8=2780+1325t+35t^2\).
+\begin{theorem}\label{thm:main}
+For every integer \(n\ge0\), all \(\lfloor n/4\rfloor\) zeros of \(P_n\) are simple and negative.
+\end{theorem}
+
+Zhan derived a recurrence for this statistic and conjectured consecutive interlacing \cite[Thm.~3.3 and Sec.~3.1.1]{zhan}. Alexandersson asked whether all \(P_{n,j}\) are real-rooted and whether \(tP_{n,j}\) interlaces each of its preceding \(j\) rows \cite{mo}. Multiplying by \(t\) adds a common zero. For \(j=2\) the statistic corresponds, with a shift in the number of labels, to descents in run-sorted permutations \cite{zhan,an}. The project literature reports an all-row splitting theorem for \(j=3\) \cite{catalog,weyl}. B\'ona and Mez\H{o} count partitions \emph{without} singletons by their total number of blocks \cite{bm}. Here all small blocks are allowed.
+
+At threshold four, Alexandersson's research notes give exact small-row evidence and a compact-radius saddle analysis \cite{pass,weyl}. Fang's preprint \cite{fang} reports eventual strict interlacing at lags one through four, finite certificates through \(n=2004\), and an existential cutoff in version 2. Separate, commit-pinned MathLab notes \cite{allfour,gapfour} report an explicit analytic range \(n\ge2000\) and all-row directed interlacing. A companion note also reports nonreal zeros at some row for each threshold \(j\ge9\) \cite{nine}. Those notes already state Theorem~\ref{thm:main} as a consequence. The two approaches share saddle continuation and first-hit degree counting. Fang's all-row note anchors the count at the fifth outer root and uses the action with logarithmic coefficient \(n\). Our contribution is a separate effective verification of the rowwise statement: it starts the analytic count at \(n=1251\), uses actual phase levels along a single moving saddle, and requires only the finite certificates described here. No inter-row estimate from those works enters the proof.
+
+For orientation, the integer calculation settles all \(n\le1250\). For each larger \(n\), put \(m=n+1\). As a positive real test variable \(v\) increases, the real part \(a\) of the upper saddle decreases from a double saddle to \(40/m\). A phase passes the levels \(-\pi,\dots,-(\lfloor n/4\rfloor-1)\pi\). At each level the normalized true integral is within distance strictly less than one of the required sign. The following table lists the entire analytic cover. The symbols in the table are defined below; all terminating decimals in proof inequalities are exact rational numbers.
+\begin{center}\small
+\begin{tabular}{@{}lll r@{}}\toprule
+Lemma & Domain along the saddle & Contour near saddle & Error below\\\midrule
+N & \(a\ge12,\ 0<b\le1.5,\ \Theta\le-\pi\)& tilted line & .927417\\
+V1 & \(a\ge12,\ 1.5\le b\le1.8\)& vertical line & .757\\
+V2 & \(a\ge10,\ 1.8\le b\le2.8\)& vertical line & .384\\
+V3 & \(a\ge10,\ 2.8\le b<\pi\)& vertical line & .4894\\
+M & \(4\le a\le10\)& vertical line & .379\\
+R & \(.032\le a\le4\)& upper semicircle & .853\\
+E & \(40/m\le a\le.032\)& upper semicircle & .772\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Coefficients and the finite certificate}\label{sec:finite}
+Put \(A(z)=z+z^2/2+z^3/6\), \(B(z)=\ee^z-1-A(z)\) and \(d=\lfloor n/4\rfloor\). If \(q_s\) counts blocks of size \(s\), their prescribed multiplicities give \(n!/\prod_s (s!)^{q_s}q_s!\) partitions. Multiplying by the weights and summing gives
+\begin{equation}\label{eq:egf}P_n(t)=n![z^n]\exp(A(z)+tB(z)).\end{equation}
+Each marked block uses at least four labels. For \(0\le k\le d\), take \(k\) four-element blocks and leave the remaining labels as singletons. Thus the degree is \(d\) and every coefficient through degree \(d\) is positive. The first four rows are \(1,1,2,5\).
+
+Let \(c_{n,k}=[t^k]P_n(t)\), with \(c_{0,0}=1\) and invalid indices contributing zero. The block containing label \(n\) is a singleton, has size 2, 3 or 4, or is made by inserting \(n\) into one of the \(k\) already-marked blocks. Separating these disjoint cases gives
+\[
+ c_{n,k}=(k+1)c_{n-1,k}+(n-1)c_{n-2,k}
+ +\binom{n-1}2c_{n-3,k}+\binom{n-1}3c_{n-4,k-1}.
+\]
+Alternatively, selecting all companions of \(n\) gives
+\[
+ P_n=\sum_{s=1}^n\binom{n-1}{s-1}t^{[s\ge4]}P_{n-s}.
+\]
+\cert{F}{For \(1\le n\le1250\), the supplied dyadic table has exactly \(d\) strictly separated intervals in \(v>0\), in increasing order. The signs of \(P_n(-v)\) at the ends of interval \(k\), starting at \(k=1\), are \((-1)^{k-1}\) and \((-1)^k\).}
+Two GMP programs recompute the coefficients by the two recurrences. For \(v=p/2^s\), start with \(h=c_{n,d}\) and set \(h=2^{is}c_{n,d-i}-ph\) for \(i=1,\dots,d\). The final integer equals \(2^{sd}P_n(-v)\). The all-length verifier reads the hexadecimal mantissa and binary exponent as integers, checks row and interval indices, both sign fields, order, positivity and end of input. The result is 195,000 isolating intervals and 390,000 strict signs. The degree bound and the intermediate value theorem settle these rows. As a boundary check the all-length verifier also recomputes 312 signs in each of rows 1251--1254 using right endpoints from row 1250.
+
+\section{A saddle branch and a real sign test}\label{sec:branch}
+Fix \(m=n+1\ge1252\), \(v>0\), \(p=1+v\), and set
+\[
+ F(z)=pA(z)-v(\ee^z-1)-m\log z.
+\]
+The exponential is single-valued on the punctured plane. Use the principal logarithm near the upper saddle \(z_s=a+\ii b\) and put \(Q=F''(z_s)\). Our contours consist of an upper path from the positive to the negative real axis and its reflected reverse. The line segments have increasing height, then join a left circular arc whose real part is at most that of its starting point. Reflection gives a positively oriented simple curve enclosing zero. An entire upper semicircle is another admissible choice. By \eqref{eq:egf} and conjugation,
+\[
+ P_n(-v)=\frac{n!}{\pi}\re\int_{C_+}\ee^F\,dz/\ii,\qquad
+ J=\sqrt{|Q|/(2\pi)}\,\ee^{-\re F(z_s)}\int_{C_+}\ee^F\,dz/\ii .
+\]
+The two real parts have the same sign. For a straight core take \(\Theta=\im F(z_s)-\arg Q/2\). If \(|J-\ee^{\ii\Theta}|<1\) and \(\Theta=-k\pi\), the sign is \((-1)^k\).
+
+\subsection{Existence and direction on the unbounded chart}
+For \(a\ge9,\ 0<b<\pi\), write \(S(y)=\sin(y)/y,\ S(0)=1\), \(S=S(b)\), and
+\[
+ \begin{gathered}
+ c=b\cot b,\quad D_z=a^2+b^2,\quad T=v\ee^a,\quad M_0=1+a,\\
+ C_0=1+a+(a^2-b^2)/2,\quad H=C_0+aM_0,\quad K=C_0-M_0c .
+ \end{gathered}
+\]
+The real part and imaginary part divided by \(b\) of \(F'=0\) give
+\begin{equation}\label{eq:saddle}
+ pC_0-T\cos b=ma/D_z,\qquad TS=pM_0+m/D_z.
+\end{equation}
+Eliminating \(m\) then \(T\) yields
+\[
+ D_0=\ee^a S(a+c)/H,\qquad v=1/(D_0-1),\qquad m=pD_z K/(a+c).
+\]
+These equations reverse when \(D_0>1\). Here \(H>3,\ K>0\), using \(c\le1\). The identity \(\sin b-b\cos b=\int_0^b u\sin u\,du\) shows \(S\) decreases. Concavity of sine gives \(\sin u\ge uS(b)\) on this interval, whence \(-S'/S\ge b/3\). Using \(b-\sin b\cos b=2\int_0^b\sin^2u\,du\) gives \(-c'\ge2b/3\). Thus \(c\) decreases from 1 to \(-\infty\). While \(a+c>0\),
+\[
+ (\log D_0)'=S'/S+c'/(a+c)+b/H<0
+\]
+with prime here denoting \(b\)-differentiation. At \(b=0\), \(H_0=1+2a+3a^2/2\le2a^2\) and \(H_0\ee^{-a}<1\), so \(D_0>1\). It reaches zero at \(a+c=0\). Let \(b_v\) be the unique earlier point with \(D_0=1\). Equations \eqref{eq:saddle} require \(TS(a+c)=pH>0\). On \(0<b<b_v\), \(v,D_z,K\) increase strictly (\(K_b=-b-M_0c'>0\)) while \(a+c\) decreases. Thus \(m_b>0\) and \(m\to\infty\) at \(b_v\).
+
+At \(b=0\), \(m_0(a)=a^4/(2D_1)\), with \(D_1=a+1-H_0\ee^{-a}\). Its derivative is positive since
+\[
+ 4D_1-aD'_1=3a+4-[4H_0+a(H_0-H'_0)]\ee^{-a}>0.
+\]
+The subtracted term is at most \(2(a+4)a^2\ee^{-a}\le3a^3\ee^{-a}<a\) for \(a\ge9\). Also \(m_0(9)<9^3/2\) and \(m_0(a)\sim a^3/2\). There is a unique \(a_c\) with \(m_0(a_c)=m\) and a smooth positive solution \(b(a)\) on \([9,a_c)\). For each sufficiently small fixed \(\epsilon>0\), \(m(a_c,\epsilon)>m\), so \(b(a)<\epsilon\) near \(a_c\). As \(b\to0\), \eqref{eq:saddle} gives \(F'=F''=0\) at the limiting saddle.
+
+Let \(f_x(s)=\re F(x+\ii\sqrt s)\), \(D_y=(\sin y-y\cos y)/(2y^3)=\frac12\int_0^1q^2 S(qy)\,dq\), continued at zero. On \([0,\pi]\), \(D_y\ge D_\pi=1/(2\pi^2)\). Direct differentiation gives
+\begin{align}
+ 2f'_x(s)&=-p(1+x)+T\ee^{x-a}S(\sqrt s)-m/(x^2+s),\nonumber\\
+ 2f''_x(s)&=-T\ee^{x-a}D_{\sqrt s}+m/(x^2+s)^2.\label{eq:f}
+\end{align}
+At \(x=a\), \(m/T\le D_z\), \((a^2+10)/a^4<1/(2\pi^2)\). Thus \(f''_a<0\) for \(0\le s\le\pi^2\), \(f'_a(b^2)=0\), and \(\re Q=-4b^2 f''_a(b^2)>0\). With \(U_z=z_s Q,\ L_z=z_sB'(z_s)\), differentiation of \(z_s F'=0\) gives \(U_z\,dz_s=dm+L_z\,dv\); \eqref{eq:saddle} gives \(v\im L_z=bH>0\). At fixed \(a\), \(\ii U_z=m_b+L_z v_b\), hence \(\re(U_z\overline L_z)=-m_b\im L_z\). At fixed \(m\), taking real parts of \(dz_s=(L_z/U_z)dv\) gives
+\[
+ dv/da=-|U_z|^2/(m_b\im L_z)<0.
+\]
+\cert{S}{For \(10\le a\le12\), \(b=1.8\) lies in the positive chart and \(m(a,1.8)<1131\).}
+The code encloses \(S(a+c)-H\ee^{-a}>0\) and the mass formula on all 200 intervals of width .01. Thus \(a_c>12\) and \(b(a)>1.8\) for \(10\le a\le12\). This explains the lower bounds on \(a\) in the first three rows of the table. The cover does not require monotonicity of \(b(a)\).
+\input{lines}
+\input{circles}
+\input{closing}
+\end{document}

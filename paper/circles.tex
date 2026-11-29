@@ -1,0 +1,115 @@
+\section{A finite cover for the middle vertical contour}\label{sec:middle}
+Put \(w=1/m\), \(R=S(b)-(1+a)\ee^{-a}\), \(N=1+D_z(1+a)w\). The second equation in \eqref{eq:saddle} gives \(\mu=m/T=D_z R/N,\ p/T=\ee^{-a}+\mu w\). Eliminating the real equation yields
+\begin{align*}
+ D&=aS+\cos b-H\ee^{-a}-HD_z Rw/N,\\
+ D_b&=aS'-\sin b+b\ee^{-a}
+ -w[(-bD_z+2bH)R+HD_z S']/N\\
+ &\hspace{25mm}+2b(1+a)w^2HD_zR/N^2,\qquad S'=(\cos b-S)/b .
+\end{align*}
+When \(D=0,\ R>0,\ w>0\), set \(T=1/(\mu w)\), \(v=T\ee^{-a}\) to recover both equations. The boundary \(w=0\) only compactifies the parameter range.
+
+\cert{M}{There is a smooth continuation at fixed mass over \(4\le a\le10\), with \(v'(a)<0\). The upper vertical line followed by the left arc at height \(\pi\) gives error \(<.379\).}
+Use \(a\in[i,i+1]/50,\ i=200,\ldots,499\), and \(w\in[j,j+1]/(12\cdot1252),\ j=0,\ldots,11\). A floating approximation proposes an integer center for a bracket in \(b\) with denominator \(10^5\). Enlarge it until the interval signs at its ends are \(+,-\). On the entire resulting bracket the checker establishes \(D_b<0,\ R>0,\ 2.1<b<2.99\). At each common radial face \(D_b<0\) also holds on the convex hull of its two brackets. Thus both unique roots agree. At a mass-layer boundary choose either closed layer for the whole radial path. At \(a=10\) large-chart uniqueness applies. At \(a=4\) the checker extends \(D_b<0\) to the convex hull with \([2.25,2.9]\) for the next join.
+
+Here \(a>b,\ \cos b<0,\ S>p/T,\ \mu<D_z S\). Thus
+\(\re Q/T=S-\cos b-2\mu b^2/D_z^2>0\) and \(\im Q<0\) by \eqref{eq:saddle}. Also \(\re B'=\ee^a\cos b-C_0<0\), and \(v\im B'=b[(1+a)+m/D_z]>0\). Hence \(\re(B'/Q)<0\); differentiating \(F'=0\) at fixed \(m\) gives \(1=\re(B'/Q)v'(a)\).
+
+For the error, test \(\mu/a^4<D_\pi\) to obtain monotonicity on either side of \(b\) up to \(\pi\) via \eqref{eq:f}. In a candidate core use
+\[
+ -E''(y)/T=(p/T)(1+a)-\cos y+\mu(a^2-y^2)/(a^2+y^2)^2.
+\]
+Use \(-\cos(b_{\rm lo}-h)\) on \([b-h,b]\), and \(-\cos b_{\rm lo}\) on \([b,\pi]\). Bound the last term below by \(\mu_{\rm lo}(a_{\rm lo}^2-\pi^2)/(a_{\rm hi}^2+\pi^2)^2\). The resulting lower bounds are \(2g_L\) and \(2g_R\), with \(g_R\ge g_L\); at the saddle the Gaussian also admits both bounds. Enclose upward the following squared normalization and Taylor constants:
+\[
+ M^2=\frac{1+(p/T)(1+\sqrt{D_z})+\mu/D_z}{2\pi},\quad
+ c_3=\frac{1+p/T+2\mu/a^3}{6},\quad c_4=\frac{1+6\mu/a^4}{24}.
+\]
+The length factor is at most \(M\sqrt T\). On both half-cores use odd cancellation on their union and integrate the positive remainder on each half-axis using \eqref{eq:mom}. The resulting cost is
+\[
+ \frac{M\sqrt\pi}{T}\sum_{\sigma=L,R}
+ \left(\frac{3c_4}{8g_\sigma^{5/2}}+\frac{15c_3^2}{32g_\sigma^{7/2}}\right).
+\]
+The true tails cost at most \(M\sqrt T[b\ee^{-g_LTh^2}+(\pi-b)\ee^{-g_RTh^2}]\) and the omitted Gaussian at most \(M\ee^{-g_LTh^2}/(g_Lh\sqrt T)\).
+On the arc write \(X=a-u\). By \eqref{eq:arc} the polynomial may increase by \(pL u\), \(L=\max(0,(\pi^2-a-5/4)/2)\). Relative to \(a+\ii\pi\) the exponential loses at least \(T(1-\ee^{-u})\ge Tu/(1+u)\); the logarithmic modulus is constant. Verify \((p/T)L(1+a+\sqrt{a^2+\pi^2})<1\). Thus the cost of the arc is at most \(M\pi\sqrt{a^2+\pi^2}\sqrt T\ee^{-g_RT(\pi-b)^2}\).
+
+In every box \(T\ge T_{\min}=1/\sup(\mu w)\). Test \(h\in\{.22,.30,.36,.43,.50,.57\}\). Include a candidate only after verifying \(b_{\rm hi}+h<\pi,\ g_L>0,\ g_LT_{\min}h^2>1/2\), and verify \(g_RT_{\min}(\pi-b_{\rm hi})^2>1/2\). Then substitution of \(T_{\min}\) bounds all terms by monotonicity. The minimum of the certified upper bounds is valid pointwise throughout the box. All 3,600 boxes pass, with 16,059 admissible widths. This strict acceptance rule is important when interval comparisons overlap.
+
+\section{The whole upper semicircle}\label{sec:circle}
+Put \(x=1+\ii r,\ z_s=ax,\ W=va^4/m,\ L=z\,d/dz,\ C(z)=wA(z)-(v/m)B(z)\). Use
+\[
+ E_j=wL^j A(z_s),\qquad H_j=x^4\sum_{q=4}^\infty q^j(ax)^{q-4}/q!.
+\]
+The saddle equation is \(E_1-WH_1=1\), so eliminate \(W\) using
+\begin{equation}\label{eq:circle}
+ W=(\re E_1-1)/\re H_1,\quad
+ D=\im E_1\re H_1+(1-\re E_1)\im H_1=0,\quad Q_c=E_2-WH_2=z_s^2Q/m .
+\end{equation}
+For fixed \(a\), \((1+r^2)\partial_r E_1=(r+\ii)E_2\), and likewise for \(H_1,H_2\). The last identity in \eqref{eq:circle} uses \(LC(z_s)=1\). Since \(B'(z_s)=a^3 H_1/x\), the sign of \(\re(B'/Q)\) agrees with that of \(\re(H_1x\overline{Q_c})\).
+
+\cert{R}{For \(.032\le a\le4\) the circular chart joins M, extends smoothly at fixed \(m\) with \(v'(a)<0\), and gives error \(<.853\).}
+Use 3,968 closed intervals \([i,i+1]/1000,\ i=32,\ldots,3999\) and eight closed mass layers \([j,j+1]/(8\cdot1252)\). Rational \(r\)-brackets have denominator \(10^7\). On each parameter box check opposite strict signs of \(D\) at the endpoints and \(D_r<0\) on the bracket. The real denominator in \eqref{eq:circle} is bounded away from zero. The other tests are
+\[
+ .5<r<1.05,\quad |x|<1.5,\quad
+ W>0,\quad \re Q_c>0,\quad |Q_c|<20,\quad \re(H_1x\overline{Q_c})<0.
+\]
+As in M, adjacent radial brackets have \(D_r<0\) on their common-face hull. The last box has \(2.25<4r<2.9\), so M and R have the same root at \(a=4\). Across that join \(\arg Q\in(-\pi/2,0)\), \(0<\arg z_s<\pi/4\), hence \(\arg Q_c=2\arg z_s+\arg Q\) as a real identity for principal arguments. Within R the right half-plane condition for \(Q_c\) fixes a continuous argument.
+
+Set \(\phi=\arg z_s\), \(z=z_s\ee^{\ii u}\), \(-\phi\le u\le\pi-\phi\). Now \(dz/\ii=z_s\ee^{\ii u}du\). The length normalization becomes \(\sqrt{m|Q_c|/(2\pi)}\), and the phase is
+\begin{equation}\label{eq:phase}
+ \Theta=\im F(z_s)+\phi-\arg Q_c/2
+       =m\im C(z_s)-(m-1)\phi-\arg Q_c/2 .
+\end{equation}
+The Jacobian term \(\phi\) makes this phase agree with the straight-line phase at the join. The exponent increment is \(m[C(z_s\ee^{\ii u})-C(z_s)-\ii u]\); the amplitude is \(\ee^{\ii u}\). For \(|u|\le h=.08\), the quadratic exponent is \(G=-mQ_cu^2/2\). The checker encloses the rotating derivatives throughout that core:
+\[
+ \re L^2C>2,\qquad |L^3C|/6<10,\qquad |L^4C|/24<18 .
+\]
+Hence the real parts of both the true increment and \(G\) are at most \(-mu^2\). If \(D_1\) is the remainder after the quadratic and \(C_3=-\ii m L^3C(z_s)/6\), then \(|D_1|\le10m|u|^3,\ |D_1-C_3u^3|\le18mu^4\). Apply \eqref{eq:mom} to \(X=D_1+\ii u\) with \(|X|^2/2\le |D_1|^2+u^2\). Odd terms integrate to zero, leaving at most \((18mu^4+100m^2u^6+u^2)\ee^{-mu^2}\) before normalization. Taking \(M=\sqrt{20/(2\pi)}\), whole-line moments and the Gaussian tails give
+\begin{equation}\label{eq:core}
+ K_m=\frac{M\sqrt\pi}{m}(18\cdot3/4+100\cdot15/8+1/2),\qquad
+ G_m=\frac{M\ee^{-mh^2}}{h\sqrt m}.
+\end{equation}
+
+Write \(g(u)=\re[C(z_s\ee^{\ii u})-C(z_s)]\). The actual upper semicircle contains the main core and lies in \([-.82,2.7]\) by the tested arctangent bounds. The cut points are
+\[
+ -.82,\quad -.2,\quad -.08,\quad .08,\quad .2,\quad 1.5,\quad 1.642,\quad 2.7 .
+\]
+On \([1.5,1.642]\) the certificate tests \(g<-.0028\); on every other interval outside the core it tests \(g<-.0063\). The weaker bound is necessary near the second peak. Ordinary arcs within the actual path have total length at most \(\pi\), and the exceptional strip has length .142. Therefore
+\[
+ |J-\ee^{\ii\Theta}|\le K_m+G_m+M\sqrt m[\pi\ee^{-.0063m}+.142\ee^{-.0028m}]<.853 .
+\]
+All terms decrease for \(m\ge1252\), since \(.0028m>1/2\). The bound is evaluated at 1252.
+
+\paragraph{Enclosing the series and the angular intervals.}
+Use \(q\le40\) for \(H_j,\ j\le4\). Rotation preserves the true modulus, so \(|x|<1.5,\ |ax|<6\). The first discarded term has absolute value at most \(1.5^4 6^{37}41^4/41!\). Subsequent ratios are at most \(6(42/41)^4/42\); the total is \(<2^{-32}\). The angular difference uses twice this tail, multiplied by \(W\). Real and imaginary rectangular intervals may each be enlarged by the same absolute error. The first verifier encloses \(\ee^{\ii u}\) at the rational midpoint by Taylor degree 31 with integral remainder \(2.7^{32}/32!<2^{-45}\). Repeated powers and the Lipschitz bound \(q\) times the angular half-width enclose each rotation over the whole interval. Intersect the real and imaginary intervals with \([-1,1]\). The second verifier uses directed MPFI sine and cosine on \(q[u_l,u_r]\). If an inequality is undecided both halves of the interval must pass, or the program exits with failure. Thus neither proposing a bracket nor measuring a peak at a single point constitutes a certificate. The two implementations need different numbers of angular leaves for the same parameter cover.
+
+\section{Small circles and the competing peak}\label{sec:end}
+\cert{E}{The circular branch extends down to \(a=40/m\) with \(v'(a)<0\). Throughout \(40/m\le a\le.032\) its normalized error is \(<.772\).}
+For \(0\le a\le.032,\ 0\le w\le1/1252\), put \(r=1-ak,\ .12\le k\le.14\). To avoid cancellation at \(a=0\), define for a complex argument \(x\)
+\[
+ A_j(a,x)=x+2^j ax^2/2+3^j a^2x^3/6,\qquad
+ H_j=4^jx^4/24+a R_j(a,x),\quad
+ R_j=x^5\sum_{q\ge5}q^j(ax)^{q-5}/q! .
+\]
+Here \(A_j=(L^jA)(ax)/a\), continuously extended at zero. After \(q=18\) the first discarded term of \(R_j\) is at most \(1.5^{19}(.032)^{14}19^j/19!\); the ratio is \(<.01\), and the tail is \(<10^{-20}\) for \(0\le j\le4\), including true rotated arguments.
+Because \(\im x^4=4r(1-r^2)=4ark(1+r)\), the divided chart equation is
+\[
+ D/a=w\im A_1\re H_1+(1-wa\re A_1)[4rk(1+r)/6+\im R_1].
+\]
+At zero it is \(4k/3-1/6-2w/3\), giving \(k=1/8+w/2\). At \(a=0,\ r=1\), the undivided chart gives \(D_r=-4/3,\ W=3/2,\ Q_c=4\). Only \(a,w>0\) enter an actual integral. Over the closed parameter box verify that \(D/a\) is negative at \(k=.12\) and positive at \(k=.14\). On the whole bracket test \(D_r<0\), via \(\partial_r H_1=\ii H_2/x\), and \(W>0,\ \re Q_c>0,\ |Q_c|<20,\ \re(H_1x/Q_c)<0\). At \(a=.032\), R verifies \(D_r<0\) on the hull of the two brackets. Uniqueness, implicit differentiation and \(40/1252<.032\) give the claimed continuation.
+
+A second peak occurs near \(u=\pi/2\). With \(x=1+\ii r\), for the neighborhoods centered at \(x,\ii x\) separately test \(\re L^2C>2\) on all 40 angular boxes of width .01 over \([-.2,.2]\). In the 16 main-core boxes also test the third and fourth derivative bounds of R. The identity \((\ii x)^4=x^4\) makes the following differences regular:
+\[
+ \Delta_j=w[A_j(a,\ii x)-A_j(a,x)]-W[R_j(a,\ii x)-R_j(a,x)],\qquad j=0,1.
+\]
+They equal the differences of \(C,LC\) at the two centers divided by \(a\). As \(LC(z_s)=1\), verify \(g(\pi/2)=a\re\Delta_0<-.09a\), \(|g'(\pi/2)|=a|\im\Delta_1|<.5a\). Curvature and completion of the square give, for \(|s|\le.2\),
+\[
+ g(\pi/2+s)\le-.09a+.5a|s|-s^2
+ \le-.0879a-(|s|-a/4)^2 .
+\]
+Indeed \(.09-.032/16>.0879\). Each shifted half-Gaussian is bounded by a whole Gaussian, so the normalized contribution of this peak is at most \(2M\sqrt\pi\ee^{-.0879ma}\).
+
+The actual semicircle lies in \([-.8,2.4]\). For \(.08\le |u|\le .2\) main-peak curvature gives \(g\le-u^2\le-.0064\). Direct interval bisection establishes \(g<-.0063\) on \([-.8,-.2],[.2,1.371],[1.7705,2.4]\) in 16 leaves. The last two cut points overlap the neighborhood \([\pi/2-.2,\pi/2+.2]\) on the correct sides. Summing upper bounds over this cover, using \eqref{eq:core}, \(ma\ge40\), and \(m\ge1252\), gives
+\[
+ |J-\ee^{\ii\Theta}|\le K_m+G_m+\pi M\sqrt m\,\ee^{-.0063m}
+          +2M\sqrt\pi\,\ee^{-.0879ma}<.772 .
+\]
+The first three terms together are below .583599 and the last below .187954. Both the height and the width of the competing peak enter this bound.

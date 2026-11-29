@@ -1,0 +1,58 @@
+\section{The terminal phase and the root count}\label{sec:count}
+At \(a_*=40/m\), the divided series of E give the interval tests
+\[
+ \im C(z_s)/a=w\im A_0(a,x)-W[4rk(1+r)/24+\im R_0(a,x)]<0,\qquad
+ |\im Q_c|/\re Q_c<.1 .
+\]
+Also \(r\ge1-.032\cdot.14=.99552\). With \(n=m-1\), equation \eqref{eq:phase} gives
+\begin{align*}
+ \Theta+n\pi/4
+ &=m[\im C(z_s)+\pi/4-\phi]+\phi-\pi/4-\arg Q_c/2\\
+ &<c_*:=40\cdot.14/(1+.99552^2)+.05<2.862573<\pi .
+\end{align*}
+Indeed \(\pi/4-\phi=\int_r^1(1+s^2)^{-1}ds\), \(1-r=ak\), and \(|\arctan t|\le|t|\). For \(n=4d+s\), \(-\Theta-(d-1)\pi>(1+s/4)\pi-c_*\). In order of \(s=0,1,2,3\), the lower bounds are .279020, 1.064418, 1.849816 and 2.635215 radians. These four comparisons use the displayed rational expression for \(c_*\), before decimal rounding.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Parametrize the saddle from \(a_c\) down to \(a_*\), extending only the phase to the folded endpoint by the value \(\pi/4\). At every internal join the stationarity equations and uniqueness identify the two saddles. The phase definitions agree as real continuous functions. For each \(k=1,\ldots,d-1\), the phase starts above \(-k\pi\) and ends below it. Its first hitting time exists by continuity on a compact interval. The first hits are strictly ordered: a path reaching \(-(k+1)\pi\) must have taken the intermediate value \(-k\pi\) earlier. Strict increase of \(v\) along the path yields \(0<v_1<\cdots<v_{d-1}<\infty\). At each hit the applicable contour estimate is strict and below one, including the activation condition in N. Thus \(\sgn P_n(-v_k)=(-1)^k\). No sign evaluation is needed at the degenerate saddle.
+
+At zero the polynomial is positive. Its positive leading coefficient gives \(\sgn P_n(-V)=(-1)^d\) for some finite \(V>v_{d-1}\). Consecutive sign points from 0 to \(V\) give \(d\) disjoint open intervals in \(v>0\), each containing a zero. Their negatives give \(d\) distinct negative roots. The degree is \(d\), so each is simple and these exhaust the zeros. This covers every \(n\ge1251\); Lemma F and the constant rows cover the rest.
+\end{proof}
+
+\section{Certificate dependencies and the arithmetic model}\label{sec:cert}
+All inputs required by the proof are in the companion candidate package. Running \code{bash verify.sh} at its root compiles the verifiers and checks every necessary parameter domain. A second implementation of interval arithmetic reuses several formulas and subdivisions; agreement tests the arithmetic and representation, while the preceding sections supply the mathematical reduction. The table identifies direct inputs, including one dependency that spans two charts.
+\begin{center}\small
+\begin{tabular}{@{}p{.09\linewidth}>{\raggedright\arraybackslash}p{.44\linewidth}>{\raggedright\arraybackslash}p{.39\linewidth}@{}}\toprule
+Lemma & Files in \code{checks/} or \code{data/} & Downstream use\\\midrule
+F & \code{finite_short.cpp}, \code{finite_all_lengths.cpp}, \code{roots.tsv.gz} & Finite signs plus degree; extra boundary signs for four rows.\\
+S,N & \code{seams.py}, \code{near.py} & Large-\(a\) chart covers valid heights; first active phase level.\\
+V1--3 & \code{chord.py}, \code{seams.py}, \code{far_geometry.py}, \code{far_scalars.py} & Remaining heights for the unbounded chart.\\
+M & \code{middle.py} & Overlap at \(a=10\); bracket hull used by R at \(a=4\).\\
+R & \code{circle_binary.cpp}, \code{circle_mpfi.cpp}, \code{radial.tsv.gz}, \code{seams.py} & Radial uniqueness, angular cover, join with E and shared Gaussian bound.\\
+E & \code{endpoint.py} plus R at the radial join & Small circles, competing peak and terminal phase.\\\bottomrule
+\end{tabular}
+\end{center}
+
+The finite signs use arbitrary-precision integers. Scalar intervals use mpmath and MPFI. The MPFI adapter works at 192 bits and exports lower and upper endpoints with directed binary64 conversion after each operation. The circular replay on MPFI reads proposed integer brackets and retests both endpoints and all covering inequalities. The binary64 circular verifier assumes IEC~60559 round-to-nearest with gradual underflow, uses one outward \code{nextafter} after each elementary arithmetic operation, and disables fast math and contraction. For interval multiplication all four endpoint products are enclosed. Negation, convex hull and intersection are exact on representable endpoints. Norm-squared upper bounds use coordinate absolute maxima. The verifier checks finite ordered intervals, arithmetic exception flags and the floating environment. Gradual underflow is permitted. The two verifiers cover 31,744 parameter boxes each; the binary path uses 65,989 core and 777,606 remote leaves, and the MPFI path uses 37,851 and 563,075. The retained ranges are compactifications of continuous parameters; the integer \(m\) has no upper limit.
+
+\paragraph{Contributions and verification status.}
+Rongji Sui contributed research assistance. Hualei Li selected the research problem and scope, retained the working records, designated the audited proof baseline, and requested the present reproducibility release. AI assistance was substantive throughout the research workflow, including mathematical derivation, construction and auditing of verification programs, and manuscript preparation. For this edition ChatGPT traced the argument, reviewed the literature, wrote the English text, assembled the mathematical inputs, and executed the verification pipeline. The two arithmetic paths share the same proof design. No external referee report or proof-assistant certification is claimed. The release license is pending.
+
+\begin{thebibliography}{10}
+\bibitem{zhan} J. Zhan, \emph{Polynomial recursions for counting big blocks in set partitions}, undergraduate report 2023--K17, Stockholm University (2023).
+\href{https://kurser.math.su.se/pluginfile.php/16103/mod_folder/content/0/2023/2023_K17_report.pdf?forcedownload=1}{Institutional copy}.
+\bibitem{mo} P. Alexandersson, \emph{Set partitions with big blocks -- real-rooted polynomials?}, MathOverflow, question 462360 (17 January 2024).
+\href{https://mathoverflow.net/questions/462360}{Original question}.
+\bibitem{an} P. Alexandersson and O. Nabawanda, \emph{Peaks are preserved under run-sorting}, Enumerative Combinatorics and Applications \textbf{2} (2022), no.~1, S2R2.
+\href{https://doi.org/10.54550/ECA2022V2S2R2}{DOI}.
+\bibitem{bm} M. B\'ona and I. Mez\H{o}, \emph{Real zeros and partitions without singleton blocks}, European Journal of Combinatorics \textbf{51} (2016), 500--510. \href{https://arxiv.org/abs/0705.2734}{arXiv:0705.2734}.
+\bibitem{catalog} P. Alexandersson, \emph{Real-rooted polynomials: open problems}, The Symmetric Functions Catalog, section on set partitions, version dated 27 November 2026. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm}{Catalog}.
+\bibitem{pass} P. Alexandersson, \emph{Which block-weight exponential families are real-rooted?}, RealRooted issue 2590, research update of 21 November 2026. \href{https://github.com/PerAlexandersson/RealRooted/issues/2590}{Research notes}.
+\bibitem{weyl} P. Alexandersson and contributors, \emph{Reachable-state root-sign invariant for all big-block thresholds}, RealRooted issue 1773 (2026). \href{https://github.com/PerAlexandersson/RealRooted/issues/1773}{Discussion and dated updates}.
+\bibitem{fang} C. Fang, \emph{Eventual interlacing of large-block set-partition polynomials}, Hexagon preprint 2611.01129v2, revised 27 November 2026. \href{https://hexagonmath.org/2611.01129v2}{Version 2}.
+\bibitem{allfour} C. Fang / MathLab, \emph{Real-rootedness of every threshold-four partition polynomial}, research note, commit \code{3a75b72} (2026).
+\href{https://github.com/F1Justin/MathLab/blob/3a75b72dfa81be3feeb75938542bd35a0c49eef7/research/priority-frontier/partitions/all_rows_four.md}{Fixed revision}.
+\bibitem{gapfour} C. Fang / MathLab, \emph{Strict directed interlacing of every threshold-four row at lags one through four}, research note, same commit (2026).
+\href{https://github.com/F1Justin/MathLab/blob/3a75b72dfa81be3feeb75938542bd35a0c49eef7/research/priority-frontier/partitions/interlacing_four.md}{Fixed revision}.
+\bibitem{nine} C. Fang / MathLab, \emph{Every block threshold from nine onward has a failing row}, research note, commit \code{04092bc} (2026).
+\href{https://github.com/F1Justin/MathLab/blob/04092bc51192edbaed42658bb700602230ca1190/research/priority-frontier/partitions/every_threshold_from_nine.md}{Fixed revision}.
+\end{thebibliography}
