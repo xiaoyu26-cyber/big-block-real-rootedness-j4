@@ -1,0 +1,16 @@
+# Licensing scope
+
+Copyright (c) 2026 Hualei Li and respective contributors, to the extent that copyright or other applicable rights exist.
+
+## MIT
+Original verification and build code in `checks/`, `verify.sh`, and `paper/build.sh` is licensed under the MIT License (see `LICENSE-MIT`).
+
+## CC BY 4.0
+Original manuscript content (PDF and LaTeX sources), documentation (including README.md), and certificate data in `data/` are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+License: https://creativecommons.org/licenses/by/4.0/
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Suggested attribution: Hualei Li, *Set Partitions with Big Blocks: A Computer-Assisted Proof of Real-Rootedness for j = 4* (2026), with research assistance by Rongji Sui and AI assistance by ChatGPT. Identify the version used and indicate changes, where applicable. See `docs/contributions.md` for research provenance.
+
+These licenses apply only to rights the licensors are entitled to grant. They do not relicense third-party dependencies, cited works, or other third-party material. They do not imply copyright in mathematical facts or in material not protected by applicable law. No endorsement or external peer review is implied.

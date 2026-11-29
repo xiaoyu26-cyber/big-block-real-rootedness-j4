@@ -1,6 +1,6 @@
 # Contributions and research provenance
 
-Rongji Sui contributed research assistance. Hualei Li selected the problem, set the research and publication goals, preserved the mathematical working record, chose the final internally audited proof as the baseline and authorized preparation of this candidate. The release license is pending.
+Rongji Sui contributed research assistance. Hualei Li selected the problem, set the research and publication goals, preserved the mathematical working record, chose the final internally audited proof as the baseline and authorized preparation of this candidate. The original verification code is licensed under MIT; the original manuscript, documentation and certificate data are licensed under CC BY 4.0. See [LICENSE](../LICENSE) for scope.
 
 AI assistance extended to developing analytic estimates, implementing certificate generators and checkers, and carrying out repeated mathematical and computational audits in the earlier project. The immediate proof baseline reconstructs the argument from the partition model, documents a repaired interval-admissibility test, and records reruns of the finite and uniform certificates. The strict test requires positive evidence for the width and curvature inequalities in the middle contour. Describing the work as AI copyediting alone would omit substantive research contributions. The available record does not establish a complete person-by-person or model-by-model allocation of each historical lemma.
 

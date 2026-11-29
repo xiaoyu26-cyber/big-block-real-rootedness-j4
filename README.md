@@ -47,3 +47,9 @@ bash paper/build.sh
 ```
 
 The result is paper/build/main.pdf. Typesetting and certificate verification are separate entry points. A successful mathematical replay requires the full verifier.
+
+## License and citation
+
+Original verification code (`checks/`, `verify.sh`, `paper/build.sh`) is available under the [MIT License](LICENSE-MIT). Original manuscript text, LaTeX source, documentation, and certificate data are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE) for scope and exclusions. Third-party dependencies and cited material retain their respective terms.
+
+Please cite the manuscript using [CITATION.cff](CITATION.cff), with the commit or release version used. The contribution record identifies research assistance and substantive AI assistance. This is a review manuscript, not a peer-reviewed publication.

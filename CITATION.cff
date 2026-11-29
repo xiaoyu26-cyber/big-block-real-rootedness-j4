@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript below and identify the commit or release used. See docs/contributions.md for research and AI assistance."
+title: "Set Partitions with Big Blocks: A Computer-Assisted Proof of Real-Rootedness for j = 4"
+authors:
+  - family-names: Li
+    given-names: Hualei
+type: software
+repository-code: "https://github.com/xiaoyu26-cyber/big-block-real-rootedness-j4"
+preferred-citation:
+  type: unpublished
+  title: "Set Partitions with Big Blocks: A Computer-Assisted Proof of Real-Rootedness for j = 4"
+  authors:
+    - family-names: Li
+      given-names: Hualei
+  year: 2026
+  url: "https://github.com/xiaoyu26-cyber/big-block-real-rootedness-j4"
+  notes: "Review manuscript. Research assistance: Rongji Sui. AI assistance: ChatGPT."
